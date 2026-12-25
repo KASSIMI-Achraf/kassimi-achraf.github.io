@@ -228,6 +228,15 @@ const stills = [
 ];
 let stillIndex = 0;
 function changeStill(direction) {
+  if (!paused) {
+    const outgoing = polaroid.cloneNode(true);
+    polaroid.parentNode.querySelector('.outgoing')?.remove();
+    outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.className = 'polaroid outgoing';
+    outgoing.style.setProperty('--direction', direction);
+    polaroid.after(outgoing);
+    setTimeout(() => outgoing.remove(), 680);
+  }
   stillIndex = (stillIndex + direction + stills.length) % stills.length;
   const still = stills[stillIndex];
   polaroid.classList.remove('changing');

@@ -15,7 +15,9 @@
   <link rel="preload" as="image" href="p2.jpeg">
   <link rel="preload" as="image" href="me.jpeg">
   <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="script.js?v=2"></script>
+  <link rel="stylesheet" href="cinema.css">
+  <script defer src="script.js?v=3"></script>
+  <script defer src="cinema.js"></script>
 </head>
 <body id="start">
   <div class="projector" aria-hidden="true"></div>
@@ -55,6 +57,8 @@
   <main id="main">
     <section class="hero" id="hero" aria-labelledby="name">
       <div class="stills" aria-hidden="true"></div>
+      <div class="dust" aria-hidden="true"></div>
+      <div class="flare" aria-hidden="true"></div>
       <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="stage wrap">
         <div class="intro">
@@ -67,6 +71,7 @@
           </div>
         </div>
         <div class="portraits">
+          <div class="negatives" aria-hidden="true"><i></i><i></i><i></i></div>
           <figure class="polaroid">
             <div class="exposure"><img src="me.jpeg" alt="Portrait of Achraf Kassimi" width="640" height="640"></div>
             <figcaption aria-live="polite">Meknès, Morocco — 2026</figcaption>
@@ -80,6 +85,7 @@
       </div>
       <div class="frame-notes label">
         <span class="timecode" aria-hidden="true"><i></i> Rec <span>00:00:00:00</span></span>
+        <button class="screening" hidden><i></i>Play reel <span>00:30</span></button>
         <a href="#projects" class="scroll-note">Scroll <svg class="icon down"><use href="#right"/></svg></a>
       </div>
     </section>
@@ -115,7 +121,10 @@
     </section>
 
     <section class="wrap block pair" id="experience">
-      <h2><small aria-hidden="true">03</small>Experience</h2>
+      <div class="chart-title">
+        <h2><small aria-hidden="true">03</small>Experience</h2>
+        <div class="sonar" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
       <div>
         <article class="job">
           <div class="label">Jul – Aug 2026</div>
@@ -131,16 +140,21 @@
       </div>
     </section>
 
-    <section class="wrap block pair" id="poemes">
-      <h2><small aria-hidden="true">04</small>Poems</h2>
-      <div class="writing">
-        <div class="label">From the notebook &nbsp; / &nbsp; English</div>
-        <a class="poem-link" href="#passenger">The Passenger Lean <svg class="icon"><use href="#up-right"/></svg></a>
-        <a class="poem-link" href="#hopefully">Not Me, Hopefully <svg class="icon"><use href="#up-right"/></svg></a>
-        <div id="pensees">
-          <div class="label">Thoughts &nbsp; / &nbsp; 18 May 2026</div>
-          <p>“Don't feel better... <strong>BE BETTER.</strong>”</p>
-          <p>“Be great and be gone.”</p>
+    <section class="block" id="poemes">
+      <div class="wrap pair">
+        <div>
+          <h2><small aria-hidden="true">04</small>Poems</h2>
+          <blockquote>“I watched the world<br>from the passenger seat”</blockquote>
+        </div>
+        <div class="writing">
+          <div class="label">From the notebook &nbsp; / &nbsp; English</div>
+          <a class="poem-link" href="#passenger">The Passenger Lean <svg class="icon"><use href="#up-right"/></svg></a>
+          <a class="poem-link" href="#hopefully">Not Me, Hopefully <svg class="icon"><use href="#up-right"/></svg></a>
+          <div id="pensees">
+            <div class="label">Thoughts &nbsp; / &nbsp; 18 May 2026</div>
+            <p>“Don't feel better... <strong>BE BETTER.</strong>”</p>
+            <p>“Be great and be gone.”</p>
+          </div>
         </div>
       </div>
     </section>
@@ -163,7 +177,10 @@
     </section>
 
     <section class="wrap block pair" id="about">
-      <h2><small aria-hidden="true">06</small>About me</h2>
+      <div>
+        <h2><small aria-hidden="true">06</small>About me</h2>
+        <figure class="contact-print"><img loading="lazy" src="me.jpeg" alt="Achraf and his shadow"><figcaption>Achraf Kassimi</figcaption></figure>
+      </div>
       <div>
         <blockquote>“The discipline of choosing a word and the discipline of choosing a loss function are <em>the same discipline.</em>”</blockquote>
         <p>I’m Achraf, a final-year AI &amp; Data engineering student in Meknès, Morocco. I like finding out where models go wrong. Sometimes that means checking the labels on hundreds of underwater images. Sometimes it means figuring out why an agent changed its mind.</p>
@@ -391,6 +408,44 @@ Where our breath will expire.</p>
     </article>
   </div>
 
+  <dialog id="reel" aria-label="Code and verse, a silent short by Achraf Kassimi">
+    <button autofocus class="circle dismiss" aria-label="Close reel"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="gate">
+      <div class="shot road">
+        <div class="landscape"></div>
+        <div class="titles"><small>Meknès, Morocco</small><q>I watched the world<br>from the passenger seat</q><small>The Passenger Lean</small></div>
+      </div>
+      <div class="shot dive">
+        <div class="landscape sea"></div>
+        <div class="sonar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="titles"><small>IntellCap · Computer vision</small><strong>Below the<br>surface</strong><p>I relabeled 1,500+ underwater images to help a robot spot defects.</p></div>
+      </div>
+      <div class="shot laboratory">
+        <div class="landscape debate"></div>
+        <div class="titles"><small>MASER · 66 debates</small><strong>7 in 15</strong><p>In seven of fifteen baseline debates, agents gave up the right answer to agree with a peer.</p></div>
+      </div>
+      <div class="shot railway">
+        <div class="landscape rails"></div>
+        <div class="titles"><small>First prize · Inno’vam 2026</small><strong>On the tracks</strong><p>I built the live video link between our railway robot and its operator.</p></div>
+      </div>
+      <div class="shot snowfall">
+        <div class="landscape"></div>
+        <div class="titles"><small>Not Me, Hopefully</small><q>Waiting for life to happen,<br>forgetting your hands are on the wheel</q></div>
+      </div>
+      <div class="shot end">
+        <div class="landscape"></div>
+        <div class="titles"><small>Engineering &amp; poetry</small><strong>Achraf<br>Kassimi</strong><p>The poet in the machine.</p></div>
+      </div>
+      <div class="dust" aria-hidden="true"></div>
+    </div>
+    <div class="transport label">
+      <button class="prev" aria-label="Previous scene"><svg class="icon"><use href="#right"/></svg></button>
+      <button class="playing" aria-label="Pause reel">Ⅱ</button>
+      <button class="next" aria-label="Next scene"><svg class="icon"><use href="#right"/></svg></button>
+      <input type="range" aria-label="Reel position in seconds" min="0" max="30" step=".01" value="0">
+      <span>00:00</span>
+    </div>
+  </dialog>
   <dialog id="reader">
     <div class="reader-controls">
       <span class="label" aria-live="polite"></span>
