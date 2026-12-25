@@ -106,8 +106,8 @@ strong { font-weight: 700; color: var(--ink); }
 .outline { background-color: #100f0c77; }
 .text-link { gap: .6em; font: 500 .79rem/1.4 Plex, monospace; text-transform: uppercase; letter-spacing: .07em; color: var(--gold); padding-block: .42em; border-bottom: 1px solid #e4b45885; }
 
-/* Film leader and projection texture */
-.projector, .leader::after, dialog::after {
+/* Projection texture */
+.projector, dialog::after {
   pointer-events: none;
   position: fixed;
   inset: -6px;
@@ -124,48 +124,6 @@ strong { font-weight: 700; color: var(--ink); }
   60% { transform: translate(0,4px); }
   80% { transform: translate(4px,-4px); }
 }
-.leader {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 6vh;
-  color: var(--ink);
-  background: radial-gradient(ellipse, #493f2d, #15130e 60%, #060504);
-  text-align: center;
-  animation: open-reel 1.95s both;
-}
-.leader::after { opacity: .24; animation: grain .26s steps(1) infinite; }
-.leader .label { font: 400 clamp(.68rem,1.05vw,1rem) var(--type); letter-spacing: .22em; }
-.skip-intro { position: absolute; bottom: 4vh; padding: 1rem; display: flex; gap: .5rem; }
-.countdown {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(43vh,64vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid;
-  outline: 1px solid;
-  outline-offset: -14px;
-  font: min(32vh,48vw)/1 var(--display);
-  background: linear-gradient(90deg, transparent 49.8%, #e8d6b483 50%, transparent 50.2%),
-    linear-gradient(transparent 49.8%, #e8d6b483 50%, transparent 50.2%);
-}
-.countdown::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: conic-gradient(transparent 35%, #e4b45870 99.8%, var(--ink) 99.8%);
-  animation: sweep .55s linear infinite;
-}
-.countdown span { position: relative; top: .065em; }
-@keyframes sweep { to { transform: rotate(360deg); } }
-@keyframes open-reel { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Masthead */
 .masthead {
@@ -324,9 +282,7 @@ h1 span { margin: 0 .01em; }
 .frame-notes > * { gap: .8em; }
 .timecode i { width: 8px; height: 8px; background-color: #eb432e; border-radius: 50%; box-shadow: 0 0 10px #da2f218c; }
 .timecode span { margin-left: .6em; font-variant-numeric: tabular-nums; }
-.scroll-note { position: absolute; left: 50%; transform: translateX(-50%); }
-.replay { font: inherit; text-transform: inherit; letter-spacing: inherit; padding: 10px 0; margin-block: -10px; }
-.replay .icon { height: 16px; width: 16px; }
+.scroll-note { padding: 10px 0; margin-block: -10px; }
 
 /* A moving strip of opening credits. The pause control also stops the grain and timecode. */
 .ticker {
@@ -478,7 +434,7 @@ dialog::backdrop { background-color: #121210c9; }
   .dark:hover, .circle:hover, .outline:hover { color: var(--paper); background-color: var(--ink); border-color: var(--ink); }
   .accent:hover { background-color: #a12a1b; }
   nav a:hover, .poem-link:hover, .card:hover h3, .index a:hover, .frame-notes a:hover,
-  .replay:hover, .frame-picker button:hover, .motion:hover { color: var(--gold); }
+  .frame-picker button:hover, .motion:hover { color: var(--gold); }
   .text-link:hover { color: var(--ink); border-color: var(--ink); }
   .card:hover .cover::before { transform: scale(1.29, 1.06); }
   .card:hover .icon, .index a:hover .icon, .poem-link:hover .icon { transform: translate(2px,-2px); }
@@ -551,7 +507,6 @@ dialog::backdrop { background-color: #121210c9; }
   .frame-picker .label { display: none; }
   .frame-notes { font-size: .59rem; bottom: 35px; left: calc(5vw + 24px); right: calc(5vw + 24px); }
   .timecode span { margin-left: 0; }
-  .scroll-note { display: none; }
   .motion { width: 41px; margin-right: 16px; }
   .tape { font-size: .65rem; }
   .tape span::after { margin-inline: 1.4rem; }
@@ -599,5 +554,5 @@ dialog::backdrop { background-color: #121210c9; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-  .projector, .leader::after, .countdown::before { animation: none; }
+  .projector { animation: none; }
 }

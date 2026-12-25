@@ -172,9 +172,7 @@ viewer.addEventListener('touchend', event => {
   if (Math.abs(offset) > 50) showPhoto(frameIndex + (offset < 0 ? 1 : -1));
 });
 
-// Film leader, controls and moving credits
-const leader = document.querySelector('.leader');
-const replay = document.querySelector('.replay');
+// Motion controls and moving credits
 const motion = document.querySelector('.motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const tape = document.querySelector('.tape');
@@ -218,43 +216,6 @@ new IntersectionObserver(([entry]) => {
 }).observe(clock);
 motion.addEventListener('click', () => setPaused(!paused));
 reduced.addEventListener('change', event => setPaused(event.matches));
-
-let countdown;
-function endLeader() {
-  clearInterval(countdown);
-  const returnFocus = leader.contains(document.activeElement);
-  leader.hidden = true;
-  if (returnFocus) replay.focus({preventScroll:true});
-}
-function playLeader() {
-  let count = 3;
-  const digit = leader.querySelector('.countdown span');
-  digit.textContent = count;
-  clearInterval(countdown);
-  leader.hidden = false;
-  countdown = setInterval(() => {
-    if (count > 1) digit.textContent = --count;
-    else clearInterval(countdown);
-  }, 550);
-}
-
-leader.addEventListener('animationend', e => {
-  if (e.target === leader) endLeader();
-});
-leader.addEventListener('click', endLeader);
-document.addEventListener('keydown', () => {
-  if (!leader.hidden) endLeader();
-});
-replay.hidden = false;
-replay.addEventListener('click', playLeader);
-if (!location.hash && !paused) {
-  try {
-    if (!sessionStorage.getItem('leaderSeen')) {
-      sessionStorage.setItem('leaderSeen', 'true');
-      playLeader();
-    }
-  } catch { /* Local files may have no session storage. Replay remains available. */ }
-}
 
 // The portrait is frame one, followed by all six original photographs.
 const picker = document.querySelector('.frame-picker');
