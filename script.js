@@ -253,6 +253,7 @@ picker.querySelector('.prev').addEventListener('click', () => changeStill(-1));
 // Use the same anchor targets for navigation and the current chapter marker.
 const chapters = [...nav.querySelectorAll('a'), document.querySelector('.bar .dark')];
 function markChapter() {
+  if (document.body.classList.contains('projecting')) return;
   const active = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3
     ? chapters.at(-1)
     : chapters.findLast(link => document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .33);
