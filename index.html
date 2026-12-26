@@ -16,8 +16,9 @@
   <link rel="preload" as="image" href="me.jpeg">
   <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="cinema.css">
+  <link rel="stylesheet" href="sequence.css">
   <script defer src="script.js?v=3"></script>
-  <script defer src="cinema.js"></script>
+  <script defer src="cinema.js?v=2"></script>
 </head>
 <body id="start">
   <div class="projector" aria-hidden="true"></div>
@@ -90,14 +91,17 @@
       </div>
     </section>
 
-    <section class="wrap block work" id="projects" aria-labelledby="work-title">
-      <div class="section-head">
+    <section class="block work" id="projects" aria-labelledby="work-title">
+      <div class="panorama depth">
+        <div class="plate" aria-hidden="true"><div class="sonar"><i></i><i></i><i></i></div></div>
+        <div class="wrap section-head">
         <h2 id="work-title"><small aria-hidden="true">02</small><span>Selected work</span></h2>
         <button class="text-link switch" aria-controls="featured archive" aria-pressed="false" hidden>
           <span>All projects (8)</span><svg class="icon"><use href="#list"/></svg>
         </button>
+        </div>
       </div>
-      <div class="cards" id="featured">
+      <div class="wrap cards" id="featured">
         <a class="card" href="#rov">
           <div class="cover sea"></div>
           <div class="label">Computer vision &nbsp; / &nbsp; IntellCap</div>
@@ -117,15 +121,15 @@
           <p>Live video and data annotation for the robot that won first prize at Inno’vam 2026.</p>
         </a>
       </div>
-      <div id="archive" class="index"></div>
+      <div id="archive" class="wrap index"></div>
     </section>
 
-    <section class="wrap block pair" id="experience">
-      <div class="chart-title">
-        <h2><small aria-hidden="true">03</small>Experience</h2>
-        <div class="sonar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="block" id="experience">
+      <div class="panorama crossing">
+        <div class="plate" aria-hidden="true"></div>
+        <h2 class="wrap"><small aria-hidden="true">03</small>Experience</h2>
       </div>
-      <div>
+      <div class="wrap employment">
         <article class="job">
           <div class="label">Jul – Aug 2026</div>
           <h3>IntellCap <span>AI &amp; Software Engineering Intern</span></h3>
@@ -141,6 +145,7 @@
     </section>
 
     <section class="block" id="poemes">
+      <div class="plate" aria-hidden="true"></div>
       <div class="wrap pair">
         <div>
           <h2><small aria-hidden="true">04</small>Poems</h2>
@@ -160,11 +165,14 @@
     </section>
 
     <section class="film" id="photos" aria-labelledby="photos-title">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="panorama darkroom">
+        <div class="plate" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="wrap section-head">
           <h2 id="photos-title"><small aria-hidden="true">05</small>Photography</h2>
           <span class="label">Morocco &nbsp; / &nbsp; 2026</span>
         </div>
+      </div>
+      <div class="wrap">
         <div class="strip">
           <a href="photoo1.jpeg" data-title="Moroccan night"><img src="photoo1.jpeg" loading="lazy" alt="Palm trees against the night sky"></a>
           <a href="p2.jpeg" data-title="Sunset — Meknès"><img src="p2.jpeg" loading="lazy" alt="Sunset in Meknès"></a>
@@ -194,6 +202,7 @@
     </section>
   </main>
   <footer id="contact" class="wrap">
+    <div class="plate" aria-hidden="true"></div>
     <div class="pair">
       <h2>Let’s build<br><span>together.</span></h2>
       <div>

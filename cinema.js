@@ -39,8 +39,43 @@ const arrival = new IntersectionObserver(entries => {
     if (!paused) entry.target.classList.add('arriving');
   }
 }, {threshold: .08});
-document.querySelectorAll('.card,.job,.strip a,.poem-link,.block h2,blockquote,.contact-print,footer h2')
+document.querySelectorAll('.job,.poem-link,blockquote')
   .forEach(el => arrival.observe(el));
+
+// Run the camera from the viewport, without trapping wheel or touch gestures.
+const scenes = [...document.querySelectorAll('.hero,.panorama,#poemes,#about,footer,.card,.strip a')];
+const unit = n => Math.max(0, Math.min(1, n));
+let pendingFrame = false;
+function projectScenes() {
+  pendingFrame = false;
+  if (paused) return;
+  const height = innerHeight;
+  const bounds = scenes.map(scene => scene.getBoundingClientRect());
+  scenes.forEach((scene, i) => {
+    const {top, bottom, height: size} = bounds[i];
+    if (!size || top > height + 60 || bottom < -60) return;
+    const travel = scene.matches('.panorama,#poemes,#about')
+      ? height * .69
+      : Math.min(height * .53, size * .88);
+    const t = unit((height - top - 24) / travel);
+    const leave = unit((height * .65 - bottom) / Math.min(size, height * .65));
+    // Smooth both ends so the title rests still while it is being read.
+    scene.style.setProperty('--enter', (1 - t*t*(3 - 2*t)).toFixed(4));
+    scene.style.setProperty('--leave', leave.toFixed(4));
+  });
+}
+function cueScenes() {
+  if (pendingFrame || paused) return;
+  pendingFrame = true;
+  requestAnimationFrame(projectScenes);
+}
+window.addEventListener('scroll', cueScenes, {passive:true});
+window.addEventListener('resize', cueScenes);
+window.addEventListener('pageshow', cueScenes);
+motion.addEventListener('click', cueScenes);
+reduced.addEventListener('change', cueScenes);
+new ResizeObserver(cueScenes).observe(document.body);
+projectScenes();
 
 // All shots share a single timeline so seeking, pausing and stepping stay in sync.
 const launch = document.querySelector('.screening');

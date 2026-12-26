@@ -1,0 +1,182 @@
+/* The neutral frame also works without JS and when playback is paused. */
+:is(.hero,.panorama,#poemes,#about,footer,.card,.strip a) {
+  --enter: 0;
+  --leave: 0;
+}
+.paused :is(.hero,.panorama,#poemes,#about,footer,.card,.strip a),
+:is(.panorama,.card,.strip a):focus-within {
+  --enter: 0 !important;
+  --leave: 0 !important;
+}
+.hero .stage {
+  scale: calc(1 - .15 * var(--leave));
+  opacity: calc(1 - .95 * var(--leave));
+  translate: 0 calc(4vh * var(--leave));
+}
+.hero .stills { transform: translateY(calc(15% * var(--leave))) scale(calc(1 + .36 * var(--leave))); }
+
+#projects,#experience,#photos { padding-top: 0; border: 0; }
+.panorama,#poemes,#contact { position: relative; isolation: isolate; overflow: clip; }
+.panorama {
+  height: clamp(285px,48svh,620px);
+  display: grid;
+  align-items: end;
+  padding-bottom: clamp(24px,4vw,64px);
+}
+.panorama .section-head { margin-bottom: 0; align-items: end; }
+.panorama::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: center 65% / cover url("p2.jpeg");
+  opacity: min(.76, calc(1.8 * var(--enter)));
+  scale: calc(1.55 - .55 * var(--enter));
+}
+.crossing::before { background: center / 100% 303% url("assets/projects.webp"); }
+.darkroom::before { background-image: url("p4.jpeg"); }
+.panorama h2 {
+  display: block;
+  font-size: clamp(4rem,min(9.4vw,16vh),11rem);
+  letter-spacing: .01em;
+  line-height: .9;
+  text-shadow: 0 3px 24px #10090091;
+  translate: 0 calc(52px * var(--enter) - 28px * var(--leave));
+  opacity: calc(1 - var(--enter));
+}
+:is(.panorama,#poemes,#about) h2 small {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1rem;
+  font: 500 .84rem Plex,monospace;
+  color: #ffce79;
+  border: none;
+  letter-spacing: .17em;
+}
+:is(.panorama,#poemes,#about) h2 small::before { content: "CHAPTER"; }
+:is(.panorama,#poemes,#about) h2 small::after {
+  content: "";
+  height: 1px;
+  width: calc(108px * (1 - var(--enter)));
+  background: currentColor;
+}
+.plate,.plate::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.plate { z-index: -1; overflow: hidden; }
+.crossing .plate,#poemes .plate { mask-image: linear-gradient(transparent,black 25%); }
+.plate::after {
+  content: "";
+  background: linear-gradient(0deg,var(--floor,var(--paper)),transparent 75%),
+    linear-gradient(90deg,#09070578,transparent 70%);
+}
+.depth .plate,.crossing .plate { container-type: size; }
+.depth .plate::before,.crossing .plate::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(100%,202cqh);
+  aspect-ratio: 2.02;
+  background: center top / 100% 303% url("assets/projects.webp");
+}
+/* An expanding iris follows the vehicle's lights. */
+.depth .plate { clip-path: ellipse(calc(92% - 85% * var(--enter)) calc(155% - 139% * var(--enter)) at 68% 40%); }
+.depth .plate::before {
+  transform-origin: 68% 45%;
+  scale: calc(1 + .58 * var(--enter) + .23 * var(--leave));
+}
+.depth .sonar {
+  position: absolute;
+  margin: 0;
+  width: min(38vw,80cqh);
+  left: 68%;
+  top: 42%;
+  translate: -50% -50%;
+  scale: calc(1 + var(--enter));
+  mix-blend-mode: screen;
+}
+.card .cover::before {
+  scale: calc(1 + .36 * var(--enter) + .2 * var(--leave));
+  transform-origin: 50% 25%;
+}
+/* The vanishing point stays fixed as the frame widens along the tracks. */
+.crossing .plate {
+  clip-path: polygon(calc(49% * var(--enter)) 0,calc(100% - 49% * var(--enter)) 0,100% 100%,0 100%);
+}
+.crossing .plate::before {
+  background-position: center bottom;
+  scale: calc(1.42 - .42 * var(--enter) + .32 * var(--leave));
+  transform-origin: 50% 53%;
+}
+.employment { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; }
+.employment .job { padding: 1.8rem 0 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* The sunset washes across the notebook like light leaking into a camera. */
+#poemes { background: var(--paper); border: none; }
+#poemes .plate {
+  background: linear-gradient(90deg,#100c09a8,#180e089e 36%,#090806ed 66%), center 58% / cover url('p4.jpeg');
+  scale: calc(1 + .23 * var(--enter) + .16 * var(--leave));
+}
+#poemes .plate::after {
+  background: linear-gradient(105deg,transparent 33%,#ef922460 46%,#c3362299 49%,var(--paper) 58%) 0 0 / 300% 100%;
+  background-position-x: calc(100% * var(--enter));
+}
+#poemes h2,#about h2 { display: block; font-size: clamp(3.5rem,7.4vw,8.5rem); line-height: .95; }
+#poemes h2 { translate: calc(9vw * var(--enter)) 0; }
+#poemes blockquote { translate: 0 calc(-4vh * var(--leave)); }
+
+.darkroom { --floor: #19140f; }
+.darkroom .plate { display: flex; gap: 5px; }
+.darkroom i {
+  flex: 1;
+  background: center / cover url("photoo1.jpeg");
+  translate: 0 calc(-100% * var(--enter) + 12% * var(--leave));
+}
+.darkroom i:nth-child(2) {
+  flex: 1.6;
+  background-image: url("p6.jpeg");
+  translate: 0 calc(125% * var(--enter) - 8% * var(--leave));
+}
+.darkroom i:last-child {
+  background-image: url("p3.jpeg");
+  translate: 0 calc(-175% * var(--enter) + 20% * var(--leave));
+}
+.strip img {
+  filter: sepia(calc(.32 + .65 * var(--enter))) contrast(1.12) brightness(calc(.92 - .72 * var(--enter)));
+}
+#about { border: 0; }
+#about .contact-print {
+  rotate: calc(-12deg * var(--enter));
+  scale: calc(1 - .24 * var(--enter));
+  clip-path: inset(0 -15% calc(95% * var(--enter)) -15%);
+}
+#about h2 { letter-spacing: calc(.03em + .09em * var(--enter)); }
+#contact {
+  width: 100%;
+  padding-inline: calc((100% - var(--column)) / 2);
+}
+#contact .plate {
+  background: linear-gradient(#100f0c,#100c09bd 50%,#100c09ee), center 55% / cover url("p2.jpeg");
+  scale: calc(1 + .45 * var(--enter));
+}
+#contact h2 { translate: 0 calc(70px * var(--enter)); }
+@media (max-width: 800px) {
+  .employment { grid-template-columns: 1fr; gap: 32px; }
+  .panorama { height: clamp(270px,42svh,385px); }
+  .panorama .section-head { flex-direction: column; align-items: start; gap: 15px; }
+  .panorama h2 { font-size: min(14vw,5rem); }
+  :is(.panorama,#poemes,#about) h2 small { font-size: .7rem; }
+  .darkroom .label { max-width: none; }
+  .depth .plate::before { left: 68%; }
+  .depth .sonar { width: 44vw; top: 39%; }
+  .depth .plate::after { background: linear-gradient(0deg,var(--paper),transparent 86%); }
+  #poemes .plate { background-position: 36% 55%; }
+}
+@media (max-width: 980px) {
+  #about .contact-print { display: block; max-width: 255px; margin: 26px auto 0; }
+}
