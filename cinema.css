@@ -1,15 +1,8 @@
 /* Opening photograph and the loose strip behind the print */
-.hero { --x: 0; --y: 0; }
 .hero:has(.outgoing) .negatives { filter: brightness(1.3); }
-body:has(#reel[open]) :is(.hero *, .track, .projector) { animation-play-state: paused; }
+body:has(#reel[open]) :is(.hero *, .projector) { animation-play-state: paused; }
 .hero::before, .hero::after { z-index: 3; }
-.stills { transition: translate .85s ease-out; }
-.flare, .dust { position: absolute; pointer-events: none; inset: 0; overflow: hidden; }
-.flare {
-  background: radial-gradient(ellipse 30% 73% at 105% 37%, #ffbb61bf, #eb47143d 48%, transparent 80%),
-    radial-gradient(ellipse 38% 10% at 50% 64%, #ff983828, transparent);
-  mix-blend-mode: screen;
-}
+.dust { position: absolute; pointer-events: none; inset: 0; overflow: hidden; }
 .dust i {
   position: absolute;
   height: 2px;
@@ -69,28 +62,10 @@ body:has(#reel[open]) :is(.hero *, .track, .projector) { animation-play-state: p
 .screening span { color: var(--gold); }
 .screening:hover { color: var(--gold); }
 @media (prefers-reduced-motion: no-preference) {
-  .hero .stills { animation: dolly 23s ease-in-out alternate infinite; translate: calc(-22px * var(--x)) calc(-16px * var(--y)); }
-  .hero .flare { animation: leak 9s ease-in-out alternate infinite; }
-  .polaroid:not(.outgoing) { rotate: y calc(-17deg * var(--x)); translate: calc(20px * var(--x)) calc(18px * var(--y)); }
-  .intro h1 { animation: title-print .9s ease-out; }
-  .negatives { animation: unfold 1.4s cubic-bezier(.2,.8,.2,1); }
-  .screening i { animation: halo 3s infinite; }
-  .arriving { animation: arrive .85s cubic-bezier(.18,.68,.22,1) backwards; }
-  .arriving:nth-child(3n+2) { animation-delay: .09s; }
-  .arriving:nth-child(3n) { animation-delay: .18s; }
-  .strip a.arriving { animation-name: hang; }
-  .poem-link.arriving { animation-name: ink; }
+  .hero .stills { animation: dolly 30s ease-in-out alternate infinite; }
   #reader article, #viewer img { animation: develop .42s; }
 }
 @keyframes dolly { from { scale: 1.035; } to { scale: 1.155; } }
-@keyframes leak { 0%,100% { opacity: .2; } 49% { opacity: .88; } 65% { opacity: .52; } }
-@keyframes title-print { from { letter-spacing: .065em; filter: blur(2px); } }
-@keyframes unfold { from { transform: translateX(-50%) rotate(-8deg); } }
-@keyframes halo { 50% { box-shadow: 0 0 0 6px #ffce7226; } }
-@keyframes arrive { from { opacity: .16; translate: 0 35px; clip-path: inset(0 0 45%); } to { clip-path: inset(0); } }
-@keyframes hang { from { translate: 0 55px; rotate: -9deg; opacity: .15; } }
-@keyframes ink { from { clip-path: inset(0 95% 0 0); } to { clip-path: inset(0); } }
-
 /* Illustrated one-sheets */
 .cards { counter-reset: poster; }
 .card {
@@ -153,11 +128,6 @@ body:has(#reel[open]) :is(.hero *, .track, .projector) { animation-play-state: p
 .sonar i:nth-child(2) { left: 40%; top: 75%; animation-delay: 3s; }
 .sonar i:nth-child(3) { left: 14%; top: 39%; animation-delay: 4.3s; }
 @keyframes echo { 0%,100% { opacity: .16; } 4% { opacity: 1; } }
-#poemes {
-  position: relative;
-  background: linear-gradient(90deg,#100c09c9,#180e08aa 36%,#090806ed 66%), center 58% /cover url('p4.jpeg');
-  padding-block: clamp(80px,10vw,170px);
-}
 #poemes blockquote { margin-top: 1.5em; font-style: italic; font-size: clamp(2rem,3vw,3.4rem); color: #edca8a; line-height: 1.12; }
 .contact-print { width: 72%; margin-top: 12%; position: relative; }
 .contact-print img { width: 100%; filter: sepia(.8) brightness(.75); mask-image: linear-gradient(#000 58%, transparent 98%); }
@@ -214,7 +184,6 @@ body:has(#reel[open]) :is(.hero *, .track, .projector) { animation-play-state: p
   .scroll-note { display: none; }
   .card { padding: 24px; min-height: min(110vw,470px); }
   .card h3 { font-size: 2.5rem; }
-  #poemes { background-position: 36% 55%; }
   #poemes blockquote { margin-bottom: .4em; }
   .gate { height: calc(100dvh - 140px); }
   .shot .landscape::after { background: linear-gradient(#09060244, #080604a8 50%,#080604ed); }
@@ -238,5 +207,4 @@ body:has(#reel[open]) :is(.hero *, .track, .projector) { animation-play-state: p
   .shot, .shot .landscape, .titles { opacity: 1; translate: none; scale: none; }
   .titles strong { letter-spacing: normal; }
 }
-.paused :is(.stills,.flare,.dust i,.screening i,.sonar i), .paused .sonar::before { animation-play-state: paused; }
-.paused :is(.arriving,.negatives,.intro h1) { animation: none; }
+.paused :is(.stills,.dust i,.sonar i), .paused .sonar::before { animation-play-state: paused; }

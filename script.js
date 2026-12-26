@@ -172,20 +172,12 @@ viewer.addEventListener('touchend', event => {
   if (Math.abs(offset) > 50) showPhoto(frameIndex + (offset < 0 ? 1 : -1));
 });
 
-// Motion controls and moving credits
+// Motion preference
 const motion = document.querySelector('.motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const tape = document.querySelector('.tape');
-tape.after(tape.cloneNode(true));
-document.querySelector('.ticker').hidden = false;
-
+motion.hidden = false;
 let paused = reduced.matches;
-let started = performance.now();
-let elapsed = 0;
-let timer;
-const clock = document.querySelector('.timecode span');
 const twoDigits = value => String(value).padStart(2, '0');
-let onScreen = true;
 
 function setPaused(value) {
   paused = value;
@@ -193,27 +185,8 @@ function setPaused(value) {
   motion.title = value ? 'Resume motion' : 'Pause motion';
   motion.setAttribute('aria-label', motion.title);
   motion.querySelector('path').setAttribute('d', value ? 'M3 2l11 6-11 6Z' : 'M3 2h3v12H3ZM10 2h3v12h-3Z');
-  syncTimecode();
-}
-function syncTimecode() {
-  clearInterval(timer);
-  if (paused || !onScreen || document.hidden) return;
-  started = performance.now();
-  timer = setInterval(() => {
-    const now = performance.now();
-    elapsed += now - started;
-    started = now;
-    const frames = Math.floor(elapsed * .024);
-    clock.textContent = [Math.floor(frames / 86400), Math.floor(frames / 1440) % 60,
-      Math.floor(frames / 24) % 60, frames % 24].map(twoDigits).join(':');
-  }, 1000 / 24);
 }
 setPaused(paused);
-document.addEventListener('visibilitychange', syncTimecode);
-new IntersectionObserver(([entry]) => {
-  onScreen = entry.isIntersecting;
-  syncTimecode();
-}).observe(clock);
 motion.addEventListener('click', () => setPaused(!paused));
 reduced.addEventListener('change', event => setPaused(event.matches));
 
@@ -253,7 +226,6 @@ picker.querySelector('.prev').addEventListener('click', () => changeStill(-1));
 // Use the same anchor targets for navigation and the current chapter marker.
 const chapters = [...nav.querySelectorAll('a'), document.querySelector('.bar .dark')];
 function markChapter() {
-  if (document.body.classList.contains('projecting')) return;
   const active = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3
     ? chapters.at(-1)
     : chapters.findLast(link => document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .33);

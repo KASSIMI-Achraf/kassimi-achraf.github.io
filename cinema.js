@@ -10,17 +10,6 @@ for (const field of document.querySelectorAll('.dust')) {
   }
 }
 
-// Tilt the print and track the light independently of the cursor.
-hero.addEventListener('pointermove', event => {
-  if (paused || event.pointerType !== 'mouse') return;
-  const bounds = hero.getBoundingClientRect();
-  hero.style.setProperty('--x', event.clientX / bounds.width - .5);
-  hero.style.setProperty('--y', (event.clientY - bounds.top) / bounds.height - .5);
-});
-hero.addEventListener('pointerleave', () => {
-  hero.style.removeProperty('--x');
-  hero.style.removeProperty('--y');
-});
 const prints = hero.querySelector('.portraits');
 let touch;
 prints.addEventListener('touchstart', e => { touch = e.touches[0]; }, {passive:true});
