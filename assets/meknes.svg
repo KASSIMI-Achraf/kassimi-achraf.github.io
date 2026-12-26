@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <path id="top" d="M17 60a43 43 0 0 1 86 0"/>
+    <path id="bottom" d="M8 60a52 52 0 0 0 104 0"/>
+    <circle id="reel" r="12" stroke-width="5" fill="none"/>
+  </defs>
+  <circle cx="60" cy="60" r="59" fill="#efdaaf"/>
+  <g stroke="#923924" fill="none">
+    <circle cx="60" cy="60" r="56" stroke-width="3"/>
+    <circle cx="60" cy="60" r="38" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="35"/>
+    <use href="#reel" x="44" y="49"/>
+    <use href="#reel" x="74" y="49"/>
+  </g>
+  <g fill="#923924">
+    <circle cx="44" cy="49" r="3"/>
+    <circle cx="74" cy="49" r="3"/>
+    <rect x="38" y="61" width="34" height="22" rx="3"/>
+    <path d="M75 68l11-6v20l-11-6zM13 53l2 5 5 2-5 2-2 5-2-5-5-2 5-2zm94 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <g font-family="Georgia,serif" font-weight="bold" font-size="13" letter-spacing="3" text-anchor="middle">
+      <text><textPath href="#top" startOffset="50%">MEKNÈS</textPath></text>
+      <text><textPath href="#bottom" startOffset="50%">MAROC</textPath></text>
+    </g>
+  </g>
+</svg>
